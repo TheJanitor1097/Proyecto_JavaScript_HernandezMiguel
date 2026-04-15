@@ -1,0 +1,94 @@
+.project-list {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+}
+
+.project-card {
+    min-width: 260px;
+    flex-shrink: 0;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+    .project-card {
+        min-width: 220px;
+    }
+}
+/* MOBILE */
+@media (max-width: 480px) {
+    .project-list {
+        flex-direction: column;
+        overflow-x: visible;
+    }
+    .project-card {
+        width: 100%;
+        min-width: unset;
+    }
+}
+
+/* tablet */
+@media (max-width: 900px) {
+    .dashboard-cards {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1 1 45%;
+    }
+}
+
+/* móvil */
+@media (max-width: 600px) {
+    .card {
+        flex: 1 1 100%;
+    }
+}
+
+.modal-content {
+    width: 320px;
+    max-width: 90%;
+}
+
+/* móvil */
+@media (max-width: 500px) {
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .menu {
+        position: relative; /*  importante */
+        height: auto;
+        width: 220px;
+        transform: none;
+        transition: all 0.3s ease;
+    }
+
+    /* cuando está colapsada */
+    .menu.collapsed {
+        width: 70px;
+    }
+
+    /* ocultar texto */
+    .menu.collapsed span {
+        display: none;
+    }
+
+    /* layout se adapta */
+    main {
+        margin-left: 0;
+    }
+}
+
+
+
+.dashboard-cards {
+    display: flex;
+    gap: 15px;
+}

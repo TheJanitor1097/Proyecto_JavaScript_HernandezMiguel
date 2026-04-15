@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/CSS/styles.css">
+    <link rel="stylesheet" href="/CSS/actividades.css">
+</head>
+<body>
+<header>
+    <div class="logo-container">
+        <button id="toggleSidebar">☰</button>
+        <img src="" alt="logo" class="logo">
+        <h1>CampusBuild</h1>
+    </div>
+    <div class="header-center"></div>
+    <div class="user-container">
+        <a href="">
+            <img src="" alt="icon-user" class="user-icon">
+        </a>
+    </div>
+</header>
+<div class="layout">
+    <nav class="menu" id="sidebar">
+            <a href="/HTML/proyecto.html" class="menu-item" data-title="Project Menu">
+                📁 <span>Project Menu</span>
+            </a>
+            <a href="/HTML/cronograma.html" class="menu-item" data-title="Calender Menu">
+                📅 <span>Calendar Menu</span>
+            </a>
+            <a href="#" class="menu-item active" data-title="Actividades Menu">
+                📄 <span>Activity Menu</span>
+            </a>
+            <a href="/HTML/recursos.html" class="menu-item" data-title="Recursos Menu">
+                👤 <span>Resources Menu</span>
+            </a>
+        </nav>
+    <main>
+        <h2>Activity Manager</h2>
+        <div class="activity-form">
+            <select id="selectorProyecto">
+            <option value="">Select Project</option>
+            </select>
+            <input type="text" id="nombreActividad" placeholder="Activity name">
+            <input type="date" id="fechaActividad">
+            <input type="color" id="colorActividad" value="#3b82f6">
+            <button id="crearActividad">Create Activity</button>
+        </div>
+        <div id="listaActividades"></div>
+    </main>
+<script src="/JS/actividades.js"></script>
+</body>
+</html>

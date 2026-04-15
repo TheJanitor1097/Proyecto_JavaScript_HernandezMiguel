@@ -1,0 +1,99 @@
+.activity-form{
+    background:#1e293b;
+    padding:20px;
+    border-radius:10px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.activity-form input,
+.activity-form select{
+    padding:8px;
+    border-radius:6px;
+    border:none;
+}
+
+#crearActividad{
+    background:#3b82f6;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.activity-card{
+    background:#1e293b;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.activity-card{
+    background:#1e293b;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.activity-card button{
+    border:none;
+    padding:5px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+.activity-card button {
+    margin: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.activity-card button:hover {
+    transform: scale(1.1);
+}
+
+/* Estado */
+.activity-card button:nth-child(2) {
+    background: #3b82f6;
+    color: white;
+}
+
+/* Edit */
+.activity-card button:nth-child(3) {
+    background: #f59e0b;
+    color: black;
+}
+
+/* Delete */
+.activity-card button:nth-child(4) {
+    background: #ef4444;
+    color: white;
+}
+
+.activity-card {
+    background: rgba(30,41,59,0.6);
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+/* móvil */
+@media (max-width: 600px) {
+    .activity-card {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}

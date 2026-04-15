@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/CSS/styles.css">
+</head>
+<body>
+<header>
+    <div class="logo-container">
+        <img src="" alt="logo" class="logo">
+        <h1>CampusBuild</h1>
+    </div>
+    <div class="header-center"></div>
+    <div class="user-container">
+        <a href="">
+            <img src="" alt="icon-user" class="user-icon">
+        </a>
+    </div>
+</header>
+<main class="detalle-container">
+    <div class="back-button" id="btnVolver">
+        ⬅ <span>Projects</span>
+    </div>
+    <button id="btnEditarProyecto" class="btn-editar">
+        ✏️ Edit Project
+    </button>
+    <h2 id="nombreProyecto"></h2>
+    <p id="descripcion" class="desc"></p>
+    <p id="fechas" class="fechas"></p>
+    <section>
+        <h3>👥 Team</h3>
+        <div id="recursos" class="recursos-container"></div>
+    </section>
+    <section>
+        <h3>📝 Activities</h3>
+        <div id="actividades" class="actividades-container"></div>
+    </section>
+    <section>
+        <h3>📊 Progress</h3>
+        <div class="progress-container">
+            <div id="barraProgreso" class="progress-fill"></div>
+            <span id="textoProgreso"></span>
+        </div>
+    </section>
+</main>
+<div id="modalEditar" class="modal">
+    <div class="modal-content">
+        <h2>Edit Project</h2>
+        <input type="text" id="editNombre">
+        <input type="text" id="editDescripcion">
+        <input type="date" id="editInicio">
+        <input type="date" id="editFin">
+        <div class="form-group">
+            <label>Resources (Ctrl + Click)</label>
+            <select id="editRecursos" multiple></select>
+        </div>
+        <div class="modal-buttons">
+            <button id="guardarCambios">Save</button>
+            <button id="cancelarEdicion">Cancel</button>
+        </div>
+    </div>
+</div>
+<script src="/JS/proyecto-detalle.js"></script>
+</body>
+</html>
