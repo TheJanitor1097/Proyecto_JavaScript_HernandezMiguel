@@ -1,94 +1,111 @@
+/* 🔹 LISTA DE PROYECTOS (Scroll Horizontal Inteligente) */
 .project-list {
     display: flex;
     gap: 15px;
     overflow-x: auto;
     padding-bottom: 10px;
     scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; /* Suavidad en iOS */
+}
+
+/* Ocultar barra de scroll estética si se desea */
+.project-list::-webkit-scrollbar {
+    height: 6px;
+}
+.project-list::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
 }
 
 .project-card {
     min-width: 260px;
     flex-shrink: 0;
+    scroll-snap-align: start;
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 15px;
 }
 
-/* TABLET */
-@media (max-width: 768px) {
-    .project-card {
-        min-width: 220px;
-    }
-}
-/* MOBILE */
-@media (max-width: 480px) {
-    .project-list {
-        flex-direction: column;
-        overflow-x: visible;
-    }
-    .project-card {
-        width: 100%;
-        min-width: unset;
-    }
+/* 🔹 DASHBOARD CARDS (Sistema de Rejilla Flexible) */
+.dashboard-cards {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap; /* Permitimos que bajen de forma natural */
 }
 
-/* tablet */
-@media (max-width: 900px) {
-    .dashboard-cards {
-        flex-wrap: wrap;
-    }
-
-    .card {
-        flex: 1 1 45%;
-    }
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    flex: 1 1 calc(25% - 15px); /* 4 columnas por defecto */
+    min-width: 200px;
 }
 
-/* móvil */
-@media (max-width: 600px) {
-    .card {
-        flex: 1 1 100%;
-    }
+/* 🔹 MODALES */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
 }
 
 .modal-content {
-    width: 320px;
+    background: #1e293b;
+    width: 400px;
     max-width: 90%;
+    border-radius: 12px;
+    padding: 25px;
 }
 
-/* móvil */
-@media (max-width: 500px) {
-    .modal-content {
-        width: 95%;
-        padding: 20px;
-    }
-}
+/* 🔹 AJUSTES RESPONSIVE NO INVASIVOS */
 
+/* Tablets (Cerca de 900px a 768px) */
 @media (max-width: 900px) {
-
+    /* Menú adaptativo */
     .menu {
-        position: relative; /*  importante */
-        height: auto;
         width: 220px;
-        transform: none;
-        transition: all 0.3s ease;
+        transition: width 0.3s ease;
     }
 
-    /* cuando está colapsada */
     .menu.collapsed {
         width: 70px;
     }
 
-    /* ocultar texto */
     .menu.collapsed span {
         display: none;
     }
 
-    /* layout se adapta */
-    main {
-        margin-left: 0;
+    /* Cards del dashboard pasan a 2 columnas */
+    .card {
+        flex: 1 1 calc(50% - 15px);
     }
 }
 
+/* Móviles (Debajo de 600px) */
+@media (max-width: 600px) {
+    /* La lista de proyectos deja de ser horizontal y se apila */
+    .project-list {
+        flex-direction: column;
+        overflow-x: visible;
+        scroll-snap-type: none;
+    }
 
+    .project-card {
+        width: 100%;
+        min-width: unset;
+    }
 
-.dashboard-cards {
-    display: flex;
-    gap: 15px;
+    /* Cards del dashboard a una sola columna */
+    .card {
+        flex: 1 1 100%;
+    }
+
+    /* Modal casi a pantalla completa */
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
 }

@@ -1,99 +1,99 @@
-.activity-form{
-    background:#1e293b;
-    padding:20px;
-    border-radius:10px;
-    display:flex;
-    gap:10px;
-    flex-wrap:wrap;
+/* Contenedor del Formulario */
+.activity-form {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
 }
 
+/* Inputs y Selects: En móviles ocuparán todo el ancho */
 .activity-form input,
-.activity-form select{
-    padding:8px;
-    border-radius:6px;
-    border:none;
+.activity-form select {
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    flex: 1 1 200px; /* Crecen y se ajustan, mínimo 200px */
+    width: 100%;
 }
 
-#crearActividad{
-    background:#3b82f6;
-    color:white;
-    border:none;
-    padding:8px 12px;
-    border-radius:6px;
-    cursor:pointer;
+#crearActividad {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    flex: 1 1 100%; /* Botón toma ancho completo en pantallas pequeñas */
 }
 
-.activity-card{
-    background:#1e293b;
-    padding:10px;
-    margin-top:10px;
-    border-radius:8px;
-    display:flex;
-    justify-content:space-between;
+/* Tarjeta de Actividad */
+.activity-card {
+    background: rgba(30, 41, 59, 0.8);
+    padding: 15px;
+    margin-top: 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    transition: background 0.3s;
 }
 
-.activity-card{
-    background:#1e293b;
-    padding:10px;
-    margin-top:10px;
-    border-radius:8px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-}
-
-.activity-card button{
-    border:none;
-    padding:5px;
-    border-radius:5px;
-    cursor:pointer;
+/* Contenedor interno para los botones de la card */
+.activity-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
 }
 
 .activity-card button {
-    margin: 4px;
-    padding: 4px 8px;
+    margin: 0; /* Limpiamos márgenes previos */
+    padding: 6px 12px;
     border-radius: 6px;
     border: none;
     cursor: pointer;
     transition: 0.2s;
+    font-size: 14px;
 }
 
 .activity-card button:hover {
-    transform: scale(1.1);
+    transform: scale(1.05);
+    filter: brightness(1.1);
 }
 
-/* Estado */
-.activity-card button:nth-child(2) {
-    background: #3b82f6;
-    color: white;
+/* Colores de botones */
+.btn-status { background: #3b82f6; color: white; }
+.btn-edit   { background: #f59e0b; color: black; }
+.btn-delete { background: #ef4444; color: white; }
+
+/* --- RESPONSIVE --- */
+
+/* Tablets/Laptops pequeños */
+@media (min-width: 601px) {
+    #crearActividad {
+        flex: 0 0 auto; /* El botón solo ocupa lo necesario en PC */
+    }
 }
 
-/* Edit */
-.activity-card button:nth-child(3) {
-    background: #f59e0b;
-    color: black;
-}
-
-/* Delete */
-.activity-card button:nth-child(4) {
-    background: #ef4444;
-    color: white;
-}
-
-.activity-card {
-    background: rgba(30,41,59,0.6);
-    padding: 10px;
-    border-radius: 10px;
-    margin-top: 10px;
-}
-
-/* móvil */
+/* Móviles */
 @media (max-width: 600px) {
     .activity-card {
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 10px;
+        flex-direction: column; /* Apilamos contenido arriba y botones abajo */
+        align-items: stretch; 
+        text-align: center;
+    }
+
+    .activity-actions {
+        justify-content: center; /* Botones centrados en móvil */
+        width: 100%;
+    }
+
+    .activity-card button {
+        flex: 1; /* Los botones crecen igualitariamente en móvil */
     }
 }

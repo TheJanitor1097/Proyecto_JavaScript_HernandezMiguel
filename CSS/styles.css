@@ -744,5 +744,126 @@ header a {
     padding: 5px;
 }
 
+/* --- Variables y Reset Global --- */
+:root {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --text-primary: #f8fafc;
+    --primary-color: #3b82f6;
+    --accent-warning: #f59e0b;
+    --accent-danger: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    padding: 10px; /* Margen mínimo en móviles */
+}
+
+/* --- Contenedor Universal --- */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* --- Formulario de Actividades (No invasivo) --- */
+.activity-form {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; /* Permite que los hijos bajen si no caben */
+    align-items: stretch;
+}
+
+/* Uso de flex-grow para que se expandan pero mantengan un mínimo */
+.activity-form input,
+.activity-form select {
+    flex: 1 1 180px; /* Crece, encoge, base de 180px */
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    outline: none;
+}
+
+#crearActividad {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    flex: 1 1 100px; /* Se ajusta al espacio restante */
+    transition: opacity 0.2s;
+}
+
+#crearActividad:hover {
+    opacity: 0.9;
+}
+
+/* --- Tarjetas de Actividad --- */
+.activity-card {
+    background: rgba(30, 41, 59, 0.7);
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+    display: flex;
+    flex-wrap: wrap; /* Crucial para que no se rompa en pantallas mini */
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Botones con clases específicas para evitar conflictos */
+.activity-card button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    font-size: 0.9rem;
+}
+
+.activity-card button:hover {
+    transform: translateY(-2px);
+}
+
+.btn-status { background: var(--primary-color); color: white; }
+.btn-edit   { background: var(--accent-warning); color: #000; }
+.btn-delete { background: var(--accent-danger); color: white; }
+
+/* --- Media Queries Mínimas (No invasivas) --- */
+
+/* Solo ajustamos lo estrictamente necesario para pantallas muy pequeñas */
+@media (max-width: 480px) {
+    .activity-form {
+        padding: 15px;
+        gap: 8px;
+    }
+    
+    .activity-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .activity-card .actions {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+    }
+}
 
 
