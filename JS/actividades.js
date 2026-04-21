@@ -32,6 +32,7 @@ document.getElementById("crearActividad").onclick = () => {
     const nombre = document.getElementById("nombreActividad").value.trim();
     const color = document.getElementById("colorActividad").value;
     const fecha = document.getElementById("fechaActividad").value;
+    const valorAct = document.getElementById("valor")
     const proyectoData = storage.proyectos[proyecto];
     if (proyectoData.fechaInicio && proyectoData.fechaFin && fecha) {
         const fActividad = new Date(fecha);
@@ -50,6 +51,7 @@ document.getElementById("crearActividad").onclick = () => {
         nombre,
         color,
         fecha,
+        valorAct,
         estado: "pendiente",
         feat: null,
         featNombre: null
@@ -103,6 +105,7 @@ function cargarActividades(){
             } else if(act.estado === "progreso"){
                 const emoji = prompt("Emoji del logro 🏆");
                 const nombreFeat = prompt("Nombre del logro");
+                const costoFeat = prompt("Valor Del Feat")
                 if(!emoji || !nombreFeat){
                     alert("Feat required to finish");
                     return;
@@ -110,6 +113,7 @@ function cargarActividades(){
                 act.estado = "finalizado";
                 act.feat = emoji;
                 act.featNombre = nombreFeat;
+                valorAct = valorAct + costoFeat
             }
             localStorage.setItem("appData", JSON.stringify(storage));
             cargarActividades();

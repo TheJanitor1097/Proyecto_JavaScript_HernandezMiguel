@@ -30,6 +30,9 @@ document.getElementById("crearRecurso").onclick = () => {
     const sangre = document.getElementById("sangreRecurso").value;
     const genero = document.getElementById("generoRecurso").value;
     const nacimiento = document.getElementById("nacimientoRecurso").value;
+    const costo = document.getElementById("costo").value;
+    const costoTotal = 0
+    
     const hoy = new Date();
     const fechaNac = new Date(nacimiento);
     //  Fecha futura
@@ -63,7 +66,9 @@ if (edad < 18) {
         ocupacion,
         sangre,
         genero,
-        nacimiento
+        nacimiento,
+        costo,
+        costoTotal
     };
     localStorage.setItem("appData", JSON.stringify(storage));
     renderRecursos();
@@ -114,6 +119,8 @@ function renderRecursos(){
             <small>Blood: ${storage.recursos[nombre].sangre || "-"}</small><br>
             <small>Gender: ${storage.recursos[nombre].genero || "-"}</small><br>
             <small>Birth: ${storage.recursos[nombre].nacimiento || "-"}</small><br>
+            <small>Cost: ${storage.recursos[nombre].costo || "-"}</small><br>
+            <small>Total Cost (Projects): ${storage.recursos[nombre].costo}
             <small>Projects: ${proyectos.join(", ") || "None"}</small>
             <div class="resource-actions">
                 <button class="btn-edit">Edit</button>

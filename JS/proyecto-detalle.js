@@ -17,6 +17,7 @@ const elNombre = document.getElementById("nombreProyecto");
 const elDesc = document.getElementById("descripcion");
 const elFechas = document.getElementById("fechas");
 const contRecursos = document.getElementById("recursos");
+const valorTotal = document.getElementById("valorTotal")
 const contAct = document.getElementById("actividades");
 const barra = document.getElementById("barraProgreso");
 const texto = document.getElementById("textoProgreso");
